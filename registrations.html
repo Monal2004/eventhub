@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EventHub | Registration</title>
+
+    <!-- Linking CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Linking JavaScript -->
+    <script src="registration.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="site-header">
+
+        <nav class="navbar container">
+
+            <a class="logo" href="index.html">
+                Event<span>Hub</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                aria-label="Toggle navigation"
+                onclick="toggleMenu()"
+            >
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="events.html">Events</a>
+                </li>
+
+                <li>
+                    <a class="active" href="registration.html">
+                        Register
+                    </a>
+                </li>
+
+                <li>
+                    <a href="registrations.html">
+                        My Registrations
+                    </a>
+                </li>
+
+                <li>
+                    <a href="index.html#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="section container page-main narrow">
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <p class="eyebrow">
+                SAVE YOUR SPOT
+            </p>
+
+            <h1>Event Registration</h1>
+
+            <p>
+                Enter your details below to register for an event.
+            </p>
+
+        </div>
+
+
+        <!-- Registration Form -->
+        <form
+            id="registrationForm"
+            class="form-card"
+            onsubmit="submitRegistration(event)"
+            novalidate
+        >
+
+            <div class="form-grid">
+
+                <!-- Full Name -->
+                <div class="form-group">
+
+                    <label for="fullName">
+                        Full Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                    >
+
+                    <small class="error" id="nameError"></small>
+
+                </div>
+
+
+                <!-- Email Address -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="name@example.com"
+                    >
+
+                    <small class="error" id="emailError"></small>
+
+                </div>
+
+
+                <!-- Mobile Number -->
+                <div class="form-group">
+
+                    <label for="mobile">
+                        Mobile Number *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="mobile"
+                        maxlength="10"
+                        placeholder="10-digit mobile number"
+                    >
+
+                    <small class="error" id="mobileError"></small>
+
+                </div>
+
+
+                <!-- Gender -->
+                <div class="form-group">
+
+                    <label>Gender *</label>
+
+                    <div class="inline-options">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="Male"
+                            >
+                            Male
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="Female"
+                            >
+                            Female
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="Other"
+                            >
+                            Other
+                        </label>
+
+                    </div>
+
+                    <small class="error" id="genderError"></small>
+
+                </div>
+
+
+                <!-- Department -->
+                <div class="form-group">
+
+                    <label for="department">
+                        Department *
+                    </label>
+
+                    <select id="department">
+
+                        <option value="">
+                            Select department
+                        </option>
+
+                        <option>Computer Science</option>
+                        <option>Electronics</option>
+                        <option>Electrical</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                        <option>Commerce</option>
+                        <option>Management</option>
+                        <option>Other</option>
+
+                    </select>
+
+                    <small class="error" id="departmentError"></small>
+
+                </div>
+
+
+                <!-- Year of Study -->
+                <div class="form-group">
+
+                    <label for="year">
+                        Year of Study *
+                    </label>
+
+                    <select id="year">
+
+                        <option value="">
+                            Select year
+                        </option>
+
+                        <option>First Year</option>
+                        <option>Second Year</option>
+                        <option>Third Year</option>
+                        <option>Fourth Year</option>
+                        <option>Faculty</option>
+
+                    </select>
+
+                    <small class="error" id="yearError"></small>
+
+                </div>
+
+
+                <!-- Selected Event -->
+                <div class="form-group full-width">
+
+                    <label for="selectedEvent">
+                        Selected Event *
+                    </label>
+
+                    <select id="selectedEvent">
+
+                        <option value="">
+                            Select an event
+                        </option>
+
+                    </select>
+
+                    <small class="error" id="eventError"></small>
+
+                </div>
+
+
+                <!-- Areas of Interest -->
+                <div class="form-group full-width">
+
+                    <label>
+                        Areas of Interest *
+                        (Select at least one)
+                    </label>
+
+                    <div class="check-options">
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="interest"
+                                value="Technology"
+                            >
+                            Technology
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="interest"
+                                value="Innovation"
+                            >
+                            Innovation
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="interest"
+                                value="Arts"
+                            >
+                            Arts
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="interest"
+                                value="Career"
+                            >
+                            Career
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="interest"
+                                value="Sports"
+                            >
+                            Sports
+                        </label>
+
+                    </div>
+
+                    <small class="error" id="interestError"></small>
+
+                </div>
+
+
+                <!-- Additional Comments -->
+                <div class="form-group full-width">
+
+                    <label for="comments">
+                        Additional Comments
+                    </label>
+
+                    <textarea
+                        id="comments"
+                        rows="4"
+                        placeholder="Anything you would like us to know?"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- Submit Button -->
+            <button
+                class="btn btn-primary btn-full"
+                type="submit"
+            >
+                Submit Registration
+            </button>
+
+
+            <!-- Success Message -->
+            <div
+                id="successMessage"
+                class="success-message"
+                hidden
+            >
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p class="copyright">
+            © 2026 EventHub. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
